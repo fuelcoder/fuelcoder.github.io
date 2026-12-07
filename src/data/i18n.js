@@ -21,6 +21,8 @@ export const TRANSLATIONS = {
     "nav.home": "主页",
     "nav.products": "产品",
     "nav.backToApps": "返回全部产品",
+    "theme.toDark": "切换夜间模式",
+    "theme.toLight": "切换日间模式",
 
     "hero.subtitle":
       "We know that for those who love God all things work together for good, for those who are called according to his purpose. —— Romans 8:28",
@@ -99,6 +101,15 @@ export const TRANSLATIONS = {
 
     "next.exploreOther": "继续探索另一款产品",
 
+    "idea.eyebrow": "IDEA & 反馈",
+    "idea.title": "有新的 Idea 或建议？",
+    "idea.desc":
+      "如果你有好玩的想法、功能改进建议，或希望看到某款新的跨平台小工具，欢迎通过邮箱或 QQ 直接联系我交流。",
+    "idea.emailLabel": "电子邮箱",
+    "idea.sendEmail": "发送邮件",
+    "idea.qqLabel": "QQ 联系",
+    "idea.copyQq": "复制 QQ 号",
+
     "footer.products": "产品",
     "footer.connect": "联系与开源",
     "footer.rights": "保留所有权利。",
@@ -137,6 +148,8 @@ export const TRANSLATIONS = {
     "nav.home": "Home",
     "nav.products": "Products",
     "nav.backToApps": "Back to All Products",
+    "theme.toDark": "Switch to Dark Mode",
+    "theme.toLight": "Switch to Light Mode",
 
     "hero.eyebrow": "Indie Software · Open Source",
     "hero.subtitle":
@@ -215,6 +228,15 @@ export const TRANSLATIONS = {
     "catcut.cli.title": "CLI Quick Examples",
 
     "next.exploreOther": "Explore Another Product",
+
+    "idea.eyebrow": "IDEAS & FEEDBACK",
+    "idea.title": "Have an Idea or Suggestion?",
+    "idea.desc":
+      "Got a creative idea, feature suggestion, or a useful cross-platform utility you would love to see built? Reach out anytime via Email or QQ.",
+    "idea.emailLabel": "Email",
+    "idea.sendEmail": "Send Email",
+    "idea.qqLabel": "QQ",
+    "idea.copyQq": "Copy QQ",
 
     "footer.products": "Products",
     "footer.connect": "Connect",

@@ -6,10 +6,12 @@ import SiteFooter from "./components/SiteFooter.vue";
 import DownloadSheet from "./components/DownloadSheet.vue";
 import { useI18n } from "./composables/useI18n";
 import { useReleases } from "./composables/useReleases";
+import { useTheme } from "./composables/useTheme";
 
 const route = useRoute();
 const { lang, t, syncDocumentMeta } = useI18n();
 const { fetchLatestRelease } = useReleases();
+const { applyThemeToDocument } = useTheme();
 
 watch(
   [() => route.meta.pageKey, lang],
@@ -20,6 +22,7 @@ watch(
 );
 
 onMounted(() => {
+  applyThemeToDocument();
   fetchLatestRelease("codog");
   fetchLatestRelease("catcut");
 });

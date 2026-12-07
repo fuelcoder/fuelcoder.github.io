@@ -1,6 +1,7 @@
 <script setup>
 import { ref } from "vue";
 import ProductCard3D from "../components/ProductCard3D.vue";
+import IdeaContactSection from "../components/IdeaContactSection.vue";
 import { PRODUCT_LIST } from "../data/products";
 import { useI18n } from "../composables/useI18n";
 import { useReveal } from "../composables/useReveal";
@@ -148,5 +149,8 @@ function scrollToProducts(e) {
         </div>
       </div>
     </section>
+
+    <!-- Ideas & Contact Section -->
+    <IdeaContactSection />
   </div>
 </template>

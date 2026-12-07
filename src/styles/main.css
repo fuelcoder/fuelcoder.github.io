@@ -278,15 +278,22 @@ button {
   width: 32px;
   height: 32px;
   border-radius: 50%;
+  border: none;
+  background: transparent;
+  cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   color: var(--label-primary);
-  transition: background-color 0.2s var(--ease-apple);
+  transition: background-color 0.2s var(--ease-apple), transform 0.2s var(--ease-out-expo);
 }
 
 .nav-icon-btn:hover {
-  background: rgba(0, 0, 0, 0.05);
+  background: rgba(128, 128, 138, 0.14);
+}
+
+.theme-toggle-btn:active {
+  transform: scale(0.92);
 }
 
 /* ==========================================================================
@@ -1445,6 +1452,392 @@ button {
 }
 
 /* ==========================================================================
+   Ideas & Contact Section
+   ========================================================================== */
+
+.idea-section {
+  padding: 0 0 104px;
+  scroll-margin-top: 64px;
+}
+
+.idea-card {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 44px 40px 38px;
+  border-radius: var(--radius-card);
+  background: var(--bg-secondary);
+  border: 1px solid var(--card-border);
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.idea-header {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.idea-badge {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  margin-bottom: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, rgba(255, 138, 0, 0.14), rgba(0, 113, 227, 0.14));
+  color: var(--accent-blue);
+  border: 1px solid rgba(0, 113, 227, 0.12);
+}
+
+.idea-eyebrow {
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--label-secondary);
+}
+
+.idea-title {
+  margin: 0;
+  font-size: clamp(26px, 3.6vw, 34px);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  color: var(--label-primary);
+}
+
+.idea-desc {
+  margin: 12px auto 0;
+  max-width: 560px;
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: var(--label-secondary);
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.contact-tile {
+  background: var(--bg-elevated);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-tile);
+  padding: 22px 24px;
+  box-shadow: var(--shadow-tile);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  transition: transform 0.28s var(--ease-out-expo), box-shadow 0.28s var(--ease-out-expo);
+}
+
+.contact-tile:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-tile-hover);
+}
+
+.contact-tile-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.contact-meta {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.contact-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--label-secondary);
+}
+
+.contact-value {
+  font-family: var(--font-mono);
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--label-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.contact-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.btn-sm {
+  padding: 8px 16px;
+  font-size: 13.5px;
+}
+
+.btn-soft {
+  background: var(--bg-secondary);
+  color: var(--label-primary);
+  border-color: var(--separator);
+}
+
+.btn-soft:hover {
+  background: var(--separator);
+}
+
+/* ==========================================================================
+   Apple HIG Dark Mode Theme ([data-theme="dark"])
+   ========================================================================== */
+
+[data-theme="dark"] {
+  --bg-primary: #0b0b0d;
+  --bg-secondary: #161619;
+  --bg-elevated: #1f1f24;
+  --bg-translucent: rgba(16, 16, 20, 0.78);
+
+  --label-primary: #f5f5f7;
+  --label-secondary: #a1a1a6;
+  --label-tertiary: #76767c;
+
+  --accent-blue: #2997ff;
+  --accent-blue-hover: #47a6ff;
+  --accent-blue-active: #147ce5;
+  --accent-link: #47a6ff;
+  --accent-blue-tint: rgba(41, 151, 255, 0.14);
+
+  --separator: rgba(255, 255, 255, 0.1);
+  --separator-strong: rgba(255, 255, 255, 0.18);
+  --card-border: rgba(255, 255, 255, 0.08);
+
+  --shadow-icon: 0 12px 28px rgba(0, 0, 0, 0.45), 0 2px 6px rgba(0, 0, 0, 0.3);
+  --shadow-tile: 0 4px 18px rgba(0, 0, 0, 0.28);
+  --shadow-tile-hover: 0 14px 34px rgba(0, 0, 0, 0.48);
+  --shadow-deck: 0 20px 50px rgba(0, 0, 0, 0.45), 0 2px 10px rgba(0, 0, 0, 0.25);
+  --shadow-deck-hover: 0 34px 74px rgba(0, 0, 0, 0.65), 0 8px 20px rgba(0, 0, 0, 0.35);
+  --shadow-sheet: 0 30px 90px rgba(0, 0, 0, 0.65), 0 2px 12px rgba(0, 0, 0, 0.4);
+}
+
+[data-theme="dark"] .lang-switch {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+[data-theme="dark"] .lang-thumb {
+  background: #2c2c31;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+[data-theme="dark"] .hero-orb-blue {
+  opacity: 0.72;
+  background: radial-gradient(
+    circle,
+    rgba(41, 151, 255, 0.22) 0%,
+    rgba(108, 92, 231, 0.12) 45%,
+    rgba(11, 11, 13, 0) 72%
+  );
+}
+
+[data-theme="dark"] .hero-orb-warm {
+  opacity: 0.65;
+  background: radial-gradient(
+    circle,
+    rgba(255, 159, 67, 0.2) 0%,
+    rgba(255, 107, 107, 0.08) 46%,
+    rgba(11, 11, 13, 0) 72%
+  );
+}
+
+[data-theme="dark"] .hero-avatar {
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow: 0 20px 46px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+
+[data-theme="dark"] .hero-title-main {
+  background: linear-gradient(135deg, #ffffff 0%, #dbe6ff 58%, #9cbcff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+[data-theme="dark"] .hero-title-accent {
+  background: linear-gradient(125deg, #4da6ff 0%, #8f7bff 55%, #e17af0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+[data-theme="dark"] .hero-praise {
+  background: linear-gradient(95deg, #f3d9a4 0%, #ffad49 55%, #ff8a3d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+[data-theme="dark"] .hero-motto-pill {
+  background: rgba(28, 28, 34, 0.8);
+  border-color: rgba(41, 151, 255, 0.25);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+[data-theme="dark"] .hero-motto-text {
+  background: linear-gradient(90deg, #f5f5f7 0%, #98c6ff 55%, #4da6ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+[data-theme="dark"] .hero-verse {
+  background: linear-gradient(
+    160deg,
+    rgba(30, 30, 36, 0.85) 0%,
+    rgba(22, 22, 26, 0.78) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.09);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+[data-theme="dark"] .hero-verse-text {
+  color: #e5e5ea;
+}
+
+[data-theme="dark"] .verse-dash {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+[data-theme="dark"] .btn-ghost-pill {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: var(--label-primary);
+}
+
+[data-theme="dark"] .btn-ghost-pill:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+[data-theme="dark"] .hero-scroll-cue {
+  background: rgba(28, 28, 34, 0.72);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="dark"] .section-title-art {
+  background: linear-gradient(125deg, #ffffff 0%, #b7d3ff 52%, #4da6ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+[data-theme="dark"] .deck-card-codog {
+  background: linear-gradient(155deg, #1b2230 0%, #161d2b 52%, #131c2e 100%);
+  border-color: rgba(88, 178, 255, 0.22);
+}
+
+[data-theme="dark"] .deck-card-catcut {
+  background: linear-gradient(155deg, #251c27 0%, #1c1824 52%, #1a172c 100%);
+  border-color: rgba(186, 134, 252, 0.22);
+}
+
+[data-theme="dark"] .card-holo {
+  mix-blend-mode: screen;
+}
+
+[data-theme="dark"] .deck-card:hover .card-holo {
+  opacity: 0.45;
+}
+
+[data-theme="dark"] .card-glare {
+  background: radial-gradient(
+    circle 260px at var(--mx) var(--my),
+    rgba(255, 255, 255, 0.24) 0%,
+    rgba(255, 255, 255, 0.08) 40%,
+    rgba(255, 255, 255, 0) 72%
+  );
+}
+
+[data-theme="dark"] .card-border-shine {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+[data-theme="dark"] .card-footer-bar {
+  border-top-color: rgba(255, 255, 255, 0.09);
+}
+
+[data-theme="dark"] .version-badge,
+[data-theme="dark"] .platform-pill,
+[data-theme="dark"] .cli-block,
+[data-theme="dark"] .code-copy-row {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.11);
+  color: var(--label-primary);
+}
+
+[data-theme="dark"] .app-icon-card {
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+[data-theme="dark"] .tile-icon-slate {
+  background: rgba(255, 255, 255, 0.1);
+  color: #f5f5f7;
+}
+
+[data-theme="dark"] .next-app-card:hover {
+  background: var(--bg-elevated);
+}
+
+[data-theme="dark"] .sheet-backdrop {
+  background: rgba(0, 0, 0, 0.62);
+}
+
+[data-theme="dark"] .sheet-dialog {
+  background: rgba(24, 24, 28, 0.96);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+[data-theme="dark"] .asset-row {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+[data-theme="dark"] .asset-row:hover {
+  background: rgba(255, 255, 255, 0.09);
+}
+
+[data-theme="dark"] .asset-row.is-recommended {
+  background: rgba(41, 151, 255, 0.12);
+  border-color: rgba(41, 151, 255, 0.42);
+}
+
+[data-theme="dark"] .asset-dl {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #4da6ff;
+}
+
+[data-theme="dark"] .asset-dl:hover {
+  background: var(--accent-blue);
+  border-color: var(--accent-blue);
+  color: #ffffff;
+}
+
+[data-theme="dark"] .copy-btn {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: var(--label-primary);
+}
+
+[data-theme="dark"] .copy-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+/* ==========================================================================
    Footer (Apple Minimalist Style)
    ========================================================================== */
 
@@ -1886,8 +2279,13 @@ button {
   }
 
   .bento-grid,
-  .steps-grid {
+  .steps-grid,
+  .contact-grid {
     grid-template-columns: 1fr;
+  }
+
+  .idea-card {
+    padding: 32px 22px 28px;
   }
 
   .footer-top {
@@ -1900,14 +2298,24 @@ button {
   }
 }
 
+@media (max-width: 600px) {
+  .brand-name {
+    display: none;
+  }
+
+  .nav-links {
+    gap: 16px;
+  }
+
+  .nav-actions {
+    gap: 6px;
+  }
+}
+
 @media (max-width: 520px) {
   .container,
   .nav-inner {
     padding: 0 18px;
-  }
-
-  .nav-links {
-    gap: 18px;
   }
 
   .app-icon-lg {
