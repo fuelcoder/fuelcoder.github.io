@@ -27,36 +27,49 @@ export const PRODUCTS = {
     fallbackPlatforms: [
       {
         osKey: "macos",
+        archKey: "arm64",
         label: { zh: "macOS (Apple Silicon · M 系列)", en: "macOS (Apple Silicon)" },
         hint: "codog-*-macos-arm64.dmg",
       },
       {
         osKey: "macos",
+        archKey: "x64",
         label: { zh: "macOS (Intel)", en: "macOS (Intel x64)" },
         hint: "codog-*-macos-x64.dmg",
       },
       {
         osKey: "windows",
+        archKey: "x64",
         label: { zh: "Windows (x64 · Intel / AMD)", en: "Windows (x64)" },
         hint: "codog-*-windows-x64.exe",
       },
       {
         osKey: "windows",
+        archKey: "arm64",
         label: { zh: "Windows (ARM64)", en: "Windows (ARM64)" },
         hint: "codog-*-windows-arm64.exe",
       },
       {
         osKey: "linux",
-        label: { zh: "Linux (x64 / ARM64 AppImage)", en: "Linux (x64 / ARM64 AppImage)" },
-        hint: "codog-*-linux-*.AppImage",
+        archKey: "x64",
+        label: { zh: "Linux (x64 AppImage)", en: "Linux (x64 AppImage)" },
+        hint: "codog-*-linux-x64.AppImage",
+      },
+      {
+        osKey: "linux",
+        archKey: "arm64",
+        label: { zh: "Linux (ARM64 AppImage)", en: "Linux (ARM64 AppImage)" },
+        hint: "codog-*-linux-arm64.AppImage",
       },
       {
         osKey: "android",
+        archKey: "any",
         label: { zh: "Android", en: "Android" },
         hint: "codog-*-android.apk",
       },
       {
         osKey: "ios",
+        archKey: "any",
         label: { zh: "iOS / iPadOS (未签名 IPA)", en: "iOS / iPadOS (Unsigned IPA)" },
         hint: "codog-*-ios-unsigned.ipa",
       },
@@ -87,31 +100,108 @@ export const PRODUCTS = {
     fallbackPlatforms: [
       {
         osKey: "macos",
+        archKey: "arm64",
         label: { zh: "macOS (Apple Silicon · M 系列)", en: "macOS (Apple Silicon)" },
         hint: "catcut-*-macos-arm64.dmg",
       },
       {
         osKey: "macos",
+        archKey: "x64",
         label: { zh: "macOS (Intel)", en: "macOS (Intel x64)" },
         hint: "catcut-*-macos-x64.dmg",
       },
       {
         osKey: "windows",
+        archKey: "x64",
         label: { zh: "Windows (x64 · Intel / AMD)", en: "Windows (x64)" },
         hint: "catcut-*-windows-x64.exe",
       },
       {
         osKey: "windows",
+        archKey: "arm64",
         label: { zh: "Windows (ARM64)", en: "Windows (ARM64)" },
         hint: "catcut-*-windows-arm64.exe",
       },
       {
         osKey: "linux",
-        label: { zh: "Linux (x64 / ARM64)", en: "Linux (x64 / ARM64)" },
-        hint: "catcut-*-linux-*.tar.gz",
+        archKey: "x64",
+        label: { zh: "Linux (x64)", en: "Linux (x64)" },
+        hint: "catcut-*-linux-x64.tar.gz",
+      },
+      {
+        osKey: "linux",
+        archKey: "arm64",
+        label: { zh: "Linux (ARM64)", en: "Linux (ARM64)" },
+        hint: "catcut-*-linux-arm64.tar.gz",
+      },
+    ],
+  },
+
+  roostime: {
+    key: "roostime",
+    serial: "NO. 03",
+    name: "roostime",
+    route: "/roostime",
+    theme: "roostime",
+    repo: "fuelcoder/roostime",
+    repoUrl: "https://github.com/fuelcoder/roostime",
+    icon: `${BASE}assets/roostime-icon.png`,
+    appBundle: "Roostime.app",
+    defaultVersion: "v1.0.0",
+    releasesUrl: "https://github.com/fuelcoder/roostime/releases/latest",
+    categoryKey: "roostime.category",
+    summaryKey: "card.roostimeSummary",
+    cardPlatforms: ["macos", "windows", "linux"],
+    platformBadges: [
+      { label: "macOS", arch: "arm64 · x64" },
+      { label: "Windows", arch: "x64 · arm64" },
+      { label: "Linux", arch: "AppImage · tar.gz" },
+    ],
+    fallbackPlatforms: [
+      {
+        osKey: "macos",
+        archKey: "arm64",
+        label: { zh: "macOS (Apple Silicon · M 系列)", en: "macOS (Apple Silicon)" },
+        hint: "Roostime-1.0.0-macos-arm64.dmg",
+        defaultFile: "Roostime-1.0.0-macos-arm64.dmg",
+      },
+      {
+        osKey: "macos",
+        archKey: "x64",
+        label: { zh: "macOS (Intel)", en: "macOS (Intel x64)" },
+        hint: "Roostime-1.0.0-macos-x64.dmg",
+        defaultFile: "Roostime-1.0.0-macos-x64.dmg",
+      },
+      {
+        osKey: "windows",
+        archKey: "x64",
+        label: { zh: "Windows (x64 · Intel / AMD)", en: "Windows (x64)" },
+        hint: "Roostime-1.0.0-win-x64.exe",
+        defaultFile: "Roostime-1.0.0-win-x64.exe",
+      },
+      {
+        osKey: "windows",
+        archKey: "arm64",
+        label: { zh: "Windows (ARM64)", en: "Windows (ARM64)" },
+        hint: "Roostime-1.0.0-win-arm64.exe",
+        defaultFile: "Roostime-1.0.0-win-arm64.exe",
+      },
+      {
+        osKey: "linux",
+        archKey: "x64",
+        label: { zh: "Linux (x64 AppImage)", en: "Linux (x64 AppImage)" },
+        hint: "Roostime-1.0.0-linux-x64.AppImage",
+        defaultFile: "Roostime-1.0.0-linux-x64.AppImage",
+      },
+      {
+        osKey: "linux",
+        archKey: "arm64",
+        label: { zh: "Linux (ARM64 AppImage)", en: "Linux (ARM64 AppImage)" },
+        hint: "Roostime-1.0.0-linux-arm64.AppImage",
+        defaultFile: "Roostime-1.0.0-linux-arm64.AppImage",
       },
     ],
   },
 };
 
-export const PRODUCT_LIST = [PRODUCTS.codog, PRODUCTS.catcut];
+export const PRODUCT_LIST = [PRODUCTS.codog, PRODUCTS.catcut, PRODUCTS.roostime];

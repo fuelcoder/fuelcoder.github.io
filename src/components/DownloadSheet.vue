@@ -1,21 +1,24 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { PRODUCTS } from "../data/products";
+import { isR2GatewayEnabled } from "../data/download";
 import { useI18n } from "../composables/useI18n";
 import { formatBytes, useReleases } from "../composables/useReleases";
 
 const { lang, t } = useI18n();
 const {
-  releases,
   activeModalProduct,
   visitorOS,
   getVersion,
   getDownloadUrl,
+  getProductAssets,
+  scoreAssetMatch,
   closeDownloadSheet,
 } = useReleases();
 
 const copied = ref(false);
 const dialogRef = ref(null);
+const r2Enabled = isR2GatewayEnabled();
 
 const product = computed(() =>
   activeModalProduct.value ? PRODUCTS[activeModalProduct.value] : null
@@ -27,39 +30,46 @@ const xattrCommand = computed(() =>
 
 const items = computed(() => {
   if (!product.value) return [];
-  const key = product.value.key;
-  const live = releases[key];
-  const raw =
-    live && live.assets && live.assets.length > 0
-      ? live.assets.map((a) => ({
-          osKey: a.osKey,
-          label: a.label[lang.value],
-          fileText: a.name,
-          sizeText: formatBytes(a.size),
-          url: a.url,
-          isDirect: true,
-        }))
-      : product.value.fallbackPlatforms.map((p) => ({
-          osKey: p.osKey,
-          label: p.label[lang.value],
-          fileText: p.hint,
-          sizeText: "",
-          url: product.value.releasesUrl,
-          isDirect: false,
-        }));
+  const raw = getProductAssets(product.value.key).map((a) => ({
+    osKey: a.osKey,
+    archKey: a.archKey,
+    label: a.label[lang.value],
+    fileText: a.name,
+    sizeText: formatBytes(a.size),
+    url: a.url,
+    githubUrl: a.githubUrl,
+    isDirect: a.isDirect,
+    order: a.order,
+    matchScore: scoreAssetMatch(a, visitorOS),
+  }));
 
-  return [...raw].sort((a, b) => {
-    const aRec = a.osKey === visitorOS.key ? 0 : 1;
-    const bRec = b.osKey === visitorOS.key ? 0 : 1;
-    return aRec - bRec;
-  });
+  const maxScore = raw.reduce((acc, item) => Math.max(acc, item.matchScore), 0);
+
+  return raw
+    .map((item) => ({
+      ...item,
+      isBestMatch: maxScore > 0 && item.matchScore === maxScore,
+      isOsMatch: item.matchScore > 0,
+    }))
+    .sort((a, b) => {
+      if (b.matchScore !== a.matchScore) return b.matchScore - a.matchScore;
+      return a.order - b.order;
+    });
 });
 
 const hasRecommended = computed(
-  () =>
-    Boolean(visitorOS.name) &&
-    items.value.some((item) => item.osKey === visitorOS.key)
+  () => Boolean(visitorOS.name) && items.value.some((item) => item.isOsMatch)
 );
+
+const osHintText = computed(() => {
+  if (hasRecommended.value) {
+    return t("modal.detectedOs").replace("{os}", visitorOS.name);
+  }
+  if (visitorOS.name) {
+    return t("modal.unmatchedOs").replace("{os}", visitorOS.name);
+  }
+  return t("modal.unknownOs");
+});
 
 async function copyXattr() {
   if (!xattrCommand.value) return;
@@ -160,8 +170,15 @@ onBeforeUnmount(() => {
           </div>
 
           <div class="sheet-body">
-            <div v-if="hasRecommended" class="sheet-os-hint">
-              {{ t("modal.detectedOs").replace("{os}", visitorOS.name) }}
+            <div
+              class="sheet-os-hint"
+              :class="{ 'sheet-os-hint-warn': !hasRecommended }"
+            >
+              {{ osHintText }}
+            </div>
+
+            <div v-if="r2Enabled" class="sheet-r2-note">
+              {{ t("modal.r2FastHint") }}
             </div>
 
             <div class="sheet-assets">
@@ -169,15 +186,12 @@ onBeforeUnmount(() => {
                 v-for="(item, idx) in items"
                 :key="`${item.fileText}-${idx}`"
                 class="asset-row"
-                :class="{ 'is-recommended': item.osKey === visitorOS.key }"
+                :class="{ 'is-recommended': item.isBestMatch }"
               >
                 <div class="asset-main">
                   <div class="asset-label-row">
                     <span class="asset-os">{{ item.label }}</span>
-                    <span
-                      v-if="item.osKey === visitorOS.key"
-                      class="asset-rec-tag"
-                    >
+                    <span v-if="item.isBestMatch" class="asset-rec-tag">
                       {{ t("modal.recommended") }}
                     </span>
                     <span v-if="item.sizeText" class="asset-size">
@@ -187,14 +201,25 @@ onBeforeUnmount(() => {
                   <span class="asset-file">{{ item.fileText }}</span>
                 </div>
 
-                <a
-                  class="asset-dl"
-                  :href="item.url"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {{ item.isDirect ? t("modal.download") : t("modal.goRelease") }}
-                </a>
+                <div class="asset-actions">
+                  <a
+                    class="asset-dl"
+                    :href="item.url"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {{ item.isDirect ? t("modal.download") : t("modal.goRelease") }}
+                  </a>
+                  <a
+                    v-if="r2Enabled && item.isDirect && item.githubUrl && item.githubUrl !== item.url"
+                    class="asset-dl asset-dl-secondary"
+                    :href="item.githubUrl"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {{ t("modal.githubBackup") }}
+                  </a>
+                </div>
               </div>
             </div>
 

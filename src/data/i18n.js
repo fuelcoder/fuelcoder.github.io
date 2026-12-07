@@ -4,7 +4,7 @@ export const TRANSLATIONS = {
       home: {
         title: "FuelCoder's Zoo — Praise to God",
         description:
-          "FuelCoder's Zoo 个人产品主页 · Praise to God。探索 codog 全平台文件加解密工具与 catcut 无损视频切片拼接工具。",
+          "FuelCoder's Zoo 个人产品主页 · Praise to God。探索 codog 全平台文件加解密工具、catcut 无损视频切片拼接工具与 roostime 极简桌面时钟倒计时工具。",
       },
       codog: {
         title: "codog — 全平台流式文件加解密工具 · FuelCoder's Zoo",
@@ -15,6 +15,11 @@ export const TRANSLATIONS = {
         title: "catcut — 无损极速视频切片与拼接工具 · FuelCoder's Zoo",
         description:
           "catcut 基于 PyAV 的无损极速视频切割与拼接复原工具，支持 macOS、Windows 与 Linux。",
+      },
+      roostime: {
+        title: "roostime — 极简桌面时钟、倒计时与闹钟 · FuelCoder's Zoo",
+        description:
+          "roostime Apple 极简美学跨平台桌面时钟、倒计时与定时闹钟工具，支持 macOS、Windows 与 Linux。",
       },
     },
     "a11y.skip": "跳至主要内容",
@@ -37,10 +42,14 @@ export const TRANSLATIONS = {
       "任意一端加密，全平台 100% 字节级无损解密；支持多密钥与 116 字节免口令密钥文件。",
     "card.catcutSummary":
       "基于 PyAV 的零重编码流拷贝切割与复原，关键帧精准对齐，磁盘级极速处理大视频。",
+    "card.roostimeSummary":
+      "Apple 极简风跨平台桌面时钟、倒计时与定时闹钟，内置 4 种合成铃声与沉浸式全屏专注体验。",
     "card.explore": "查看详情",
 
     "actions.downloadGithub": "前往 GitHub 下载",
-    "actions.platformInstallers": "各平台安装包",
+    "actions.downloadForPlatform": "立即下载 ({platform})",
+    "actions.downloadDirect": "选择安装包下载",
+    "actions.platformInstallers": "全部平台安装包",
     "actions.viewSource": "GitHub 仓库",
     "platforms.supported": "支持平台",
 
@@ -99,6 +108,33 @@ export const TRANSLATIONS = {
       "读取分片文件夹，按创建时间与文件名自动排序并流拷贝合并，瞬间还原完整原始视频。",
     "catcut.cli.title": "命令行快速示例",
 
+    "roostime.category": "极简桌面时钟、倒计时与定时闹钟",
+    "roostime.lead":
+      "面向专注学习与办公场景打造的 Apple 极简风桌面时间工具。集超大等宽数字时钟、年月日时分秒精准闹钟、倒计时快捷预设与纯代码合成铃声于一体，开箱即用、零广告零干扰。",
+    "roostime.f1.title": "沉浸式极简时钟与全屏",
+    "roostime.f1.desc":
+      "自适应深浅主题（跟随系统或手动持久化切换），响应式超大等宽数字排版；双击进入全屏自动隐藏导航与控件，移动鼠标即时唤出。",
+    "roostime.f2.title": "年月日时分秒精准闹钟",
+    "roostime.f2.desc":
+      "支持设定精确到秒的定时闹钟，当日过去时间智能 +1 分钟提醒；到点冻结画面、红灯呼吸闪烁并循环响铃，轻触空白处即可关闭恢复。",
+    "roostime.f3.title": "倒计时与最近 5 条预设",
+    "roostime.f3.desc":
+      "点击大号数字直接编辑分秒，基于防漂移时间戳精准计时；自动记忆最近 5 条常用倒计时卡片，一键复用番茄钟与专注时长。",
+    "roostime.f4.title": "4 种纯代码合成铃声",
+    "roostime.f4.desc":
+      "内置经典蜂鸣、数字闹钟、柔和风铃与急促警报 4 种波形合成音效，支持弹窗内即时试听、自由切换与一键静音模式。",
+    "roostime.modes.eyebrow": "核心体验",
+    "roostime.modes.title": "让时间回归纯粹与专注。",
+    "roostime.m1.title": "实时时钟 · 桌面屏保",
+    "roostime.m1.desc":
+      "清晰呈现中文日期、星期与等宽 HH:MM:SS 大字时钟，全屏置放副屏或书桌平板般优雅醒目。",
+    "roostime.m2.title": "定时闹钟 · 呼吸提醒",
+    "roostime.m2.desc":
+      "顶部蓝圈指示与日期下方闹钟胶囊清晰可见，到点触发红灯呼吸动画与循环响铃，不错过任何重要节点。",
+    "roostime.m3.title": "倒计时 · 快捷卡片",
+    "roostime.m3.desc":
+      "默认预置 25:00 / 10:00 / 05:00 并动态保存最近 5 次使用记录，支持随时暂停、继续与一键重置。",
+
     "next.exploreOther": "继续探索另一款产品",
 
     "idea.eyebrow": "IDEA & 反馈",
@@ -120,10 +156,14 @@ export const TRANSLATIONS = {
     "modal.copy": "复制",
     "modal.copied": "已复制",
     "modal.openReleases": "在 GitHub 查看全部版本",
-    "modal.download": "下载",
+    "modal.download": "直链下载",
+    "modal.githubBackup": "GitHub 备用",
     "modal.goRelease": "前往下载",
     "modal.recommended": "推荐",
-    "modal.detectedOs": "检测到当前系统：{os}，已为你高亮对应平台安装包。",
+    "modal.detectedOs": "检测到当前系统：{os}，已为你自动匹配并高亮对应安装包。",
+    "modal.unmatchedOs": "当前设备（{os}）暂无对应原生安装包，你仍可在下方选择任意其他平台版本下载。",
+    "modal.unknownOs": "未能自动识别你的设备平台，请在下方选择适合你系统的安装包直接下载。",
+    "modal.r2FastHint": "高速直链由 Cloudflare R2 5 分钟临时预签名提供。",
   },
 
   en: {
@@ -131,7 +171,7 @@ export const TRANSLATIONS = {
       home: {
         title: "FuelCoder's Zoo — Praise to God",
         description:
-          "FuelCoder's Zoo · Praise to God. Explore codog for cross-platform file encryption and catcut for lossless video splitting and merging.",
+          "FuelCoder's Zoo · Praise to God. Explore codog for cross-platform file encryption, catcut for lossless video splitting, and roostime for minimalist desktop timekeeping.",
       },
       codog: {
         title: "codog — Cross-Platform Streaming File Encryption · FuelCoder's Zoo",
@@ -142,6 +182,11 @@ export const TRANSLATIONS = {
         title: "catcut — Lossless Video Splitting & Merging · FuelCoder's Zoo",
         description:
           "Fast lossless video splitting and recovery built on PyAV (FFmpeg) for macOS, Windows, and Linux.",
+      },
+      roostime: {
+        title: "roostime — Minimalist Desktop Clock, Timer & Alarm · FuelCoder's Zoo",
+        description:
+          "Apple-inspired minimalist desktop clock, countdown timer, and alarm app for macOS, Windows, and Linux.",
       },
     },
     "a11y.skip": "Skip to main content",
@@ -165,10 +210,14 @@ export const TRANSLATIONS = {
       "Encrypt on any device and decrypt identically on any other—with multi-key support and 116-byte passwordless key files.",
     "card.catcutSummary":
       "Zero re-encoding stream-copy video splitting & recovery via PyAV with keyframe-aligned cuts at disk I/O speed.",
+    "card.roostimeSummary":
+      "Apple-minimalist cross-platform desktop clock, countdown timer, and alarm with 4 synthesized ringtones and distraction-free fullscreen.",
     "card.explore": "Open Page",
 
     "actions.downloadGithub": "Download on GitHub",
-    "actions.platformInstallers": "Platform Installers",
+    "actions.downloadForPlatform": "Download for {platform}",
+    "actions.downloadDirect": "Choose Installer",
+    "actions.platformInstallers": "All Platform Installers",
     "actions.viewSource": "GitHub Repo",
     "platforms.supported": "Platforms",
 
@@ -227,6 +276,33 @@ export const TRANSLATIONS = {
       "Point to a folder of clips—catcut sorts them by timestamp/filename and remuxes them back into one seamless video.",
     "catcut.cli.title": "CLI Quick Examples",
 
+    "roostime.category": "Minimalist Desktop Clock, Timer & Alarm",
+    "roostime.lead":
+      "An Apple-inspired minimalist desktop timekeeper crafted for focus and clarity. Combines an oversized tabular-nums digital clock, second-accurate alarms, countdown presets, and synthesized ringtones—native, offline, and distraction-free.",
+    "roostime.f1.title": "Immersive Clock & Fullscreen",
+    "roostime.f1.desc":
+      "Adaptive Light/Dark themes following your OS with responsive oversized typography. Double-click for fullscreen with auto-hiding controls.",
+    "roostime.f2.title": "Exact-Second Alarm",
+    "roostime.f2.desc":
+      "Set alarms down to year, month, day, and second with smart +1 minute adjustment. Freezes the clock with a red breathing pulse until dismissed.",
+    "roostime.f3.title": "Countdown & Recent Presets",
+    "roostime.f3.desc":
+      "Click directly to edit MM:SS with drift-free timestamp timing. Automatically remembers your 5 most recent durations for one-click focus sessions.",
+    "roostime.f4.title": "4 Synthesized Ringtones",
+    "roostime.f4.desc":
+      "Built-in classic beep, digital alarm, soft chime, and urgent alert waveforms—previewable on the spot with a one-click mute toggle.",
+    "roostime.modes.eyebrow": "Core Experience",
+    "roostime.modes.title": "Timekeeping distilled to pure focus.",
+    "roostime.m1.title": "Live Clock · Desk Display",
+    "roostime.m1.desc":
+      "Crisp date, weekday, and bold HH:MM:SS digits that scale cleanly from compact windows to 4K fullscreen displays.",
+    "roostime.m2.title": "Scheduled Alarm · Breathing Alert",
+    "roostime.m2.desc":
+      "Subtle blue indicator badge while armed, switching to a vivid red breathing pulse and chime when triggered—click anywhere to dismiss.",
+    "roostime.m3.title": "Countdown · Quick Cards",
+    "roostime.m3.desc":
+      "Starts with 25:00 / 10:00 / 05:00 and keeps your 5 latest timers ready for instant pause, resume, or reset.",
+
     "next.exploreOther": "Explore Another Product",
 
     "idea.eyebrow": "IDEAS & FEEDBACK",
@@ -248,9 +324,13 @@ export const TRANSLATIONS = {
     "modal.copy": "Copy",
     "modal.copied": "Copied",
     "modal.openReleases": "View All Releases on GitHub",
-    "modal.download": "Download",
+    "modal.download": "Direct Download",
+    "modal.githubBackup": "GitHub",
     "modal.goRelease": "Open Releases",
     "modal.recommended": "Recommended",
-    "modal.detectedOs": "Detected {os} — matching installers are highlighted below.",
+    "modal.detectedOs": "Detected {os} — the best matching installer is highlighted below.",
+    "modal.unmatchedOs": "No native build is available for {os} yet — you can still download any other platform installer below.",
+    "modal.unknownOs": "Could not detect your platform automatically — choose any installer below to download directly.",
+    "modal.r2FastHint": "Direct links are served via 5-minute presigned Cloudflare R2 URLs.",
   },
 };

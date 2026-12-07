@@ -25,6 +25,7 @@ onMounted(() => {
   applyThemeToDocument();
   fetchLatestRelease("codog");
   fetchLatestRelease("catcut");
+  fetchLatestRelease("roostime");
 });
 </script>
 

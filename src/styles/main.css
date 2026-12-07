@@ -783,11 +783,18 @@ button {
 }
 
 .card-deck {
-  max-width: 880px;
+  max-width: 1120px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 28px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+@media (max-width: 1040px) {
+  .card-deck {
+    max-width: 820px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .deck-card-wrap {
@@ -833,6 +840,11 @@ button {
   border: 1px solid rgba(137, 68, 171, 0.14);
 }
 
+.deck-card-roostime {
+  background: linear-gradient(155deg, #ffffff 0%, #fff8f1 48%, #eef2fb 100%);
+  border: 1px solid rgba(235, 82, 31, 0.16);
+}
+
 /* Soft Atmospheric Orbs */
 .card-bg-orb {
   position: absolute;
@@ -859,6 +871,17 @@ button {
     circle,
     rgba(255, 132, 92, 0.36) 0%,
     rgba(128, 110, 255, 0.22) 48%,
+    rgba(255, 255, 255, 0) 72%
+  );
+}
+
+.card-bg-orb-roostime {
+  top: -70px;
+  right: -60px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 122, 34, 0.36) 0%,
+    rgba(27, 36, 63, 0.18) 50%,
     rgba(255, 255, 255, 0) 72%
   );
 }
@@ -1000,6 +1023,10 @@ button {
   background: linear-gradient(135deg, rgba(255, 114, 72, 0.5), rgba(114, 96, 255, 0.5));
 }
 
+.emblem-halo-roostime {
+  background: linear-gradient(135deg, rgba(255, 122, 34, 0.55), rgba(27, 36, 63, 0.45));
+}
+
 .card-copy {
   text-align: center;
   display: flex;
@@ -1096,6 +1123,16 @@ button {
       820px 380px at 50% -100px,
       rgba(245, 99, 0, 0.055) 0%,
       rgba(255, 255, 255, 0) 70%
+    ),
+    var(--bg-primary);
+}
+
+.product-page-hero-roostime {
+  background: radial-gradient(
+      820px 380px at 50% -100px,
+      rgba(235, 82, 31, 0.07) 0%,
+      rgba(27, 36, 63, 0.03) 45%,
+      rgba(255, 255, 255, 0) 72%
     ),
     var(--bg-primary);
 }
@@ -1745,6 +1782,11 @@ button {
   border-color: rgba(186, 134, 252, 0.22);
 }
 
+[data-theme="dark"] .deck-card-roostime {
+  background: linear-gradient(155deg, #231e24 0%, #1b1e2e 52%, #161b2c 100%);
+  border-color: rgba(255, 138, 66, 0.26);
+}
+
 [data-theme="dark"] .card-holo {
   mix-blend-mode: screen;
 }
@@ -2107,6 +2149,13 @@ button {
   white-space: nowrap;
 }
 
+.asset-actions {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .asset-dl {
   flex-shrink: 0;
   display: inline-flex;
@@ -2127,6 +2176,30 @@ button {
   background: var(--accent-blue);
   border-color: var(--accent-blue);
   color: #ffffff;
+}
+
+.asset-dl-secondary {
+  color: var(--label-secondary);
+  padding: 7px 11px;
+  font-size: 12px;
+}
+
+.sheet-os-hint-warn {
+  background: rgba(255, 149, 0, 0.1);
+  color: #b25e00;
+  border: 1px solid rgba(255, 149, 0, 0.24);
+}
+
+[data-theme="dark"] .sheet-os-hint-warn {
+  background: rgba(255, 159, 10, 0.14);
+  color: #ffb340;
+  border-color: rgba(255, 159, 10, 0.28);
+}
+
+.sheet-r2-note {
+  font-size: 12px;
+  color: var(--label-tertiary);
+  margin: -4px 0 4px 2px;
 }
 
 .asset-size {

@@ -1,17 +1,18 @@
 <script setup>
-import { ref } from "vue";
+import { computed, ref } from "vue";
 import { PRODUCTS } from "../data/products";
 import { useI18n } from "../composables/useI18n";
 import { useReleases } from "../composables/useReleases";
 import { useReveal } from "../composables/useReveal";
 
 const rootRef = ref(null);
-const { t } = useI18n();
-const { getVersion, getDownloadUrl, openDownloadSheet } = useReleases();
+const { lang, t } = useI18n();
+const { getVersion, getRecommendedAsset, openDownloadSheet } = useReleases();
 useReveal(rootRef);
 
 const product = PRODUCTS.codog;
 const otherProduct = PRODUCTS.catcut;
+const recommendedAsset = computed(() => getRecommendedAsset("codog"));
 </script>
 
 <template>
@@ -59,13 +60,27 @@ const otherProduct = PRODUCTS.catcut;
 
             <div class="product-actions">
               <a
+                v-if="recommendedAsset"
                 class="btn btn-primary"
-                :href="getDownloadUrl('codog')"
+                :href="recommendedAsset.url"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                {{ t("actions.downloadGithub") }}
+                {{
+                  t("actions.downloadForPlatform").replace(
+                    "{platform}",
+                    recommendedAsset.label[lang]
+                  )
+                }}
               </a>
+              <button
+                v-else
+                type="button"
+                class="btn btn-primary"
+                @click="openDownloadSheet('codog')"
+              >
+                {{ t("actions.downloadDirect") }}
+              </button>
               <button
                 type="button"
                 class="btn btn-secondary"

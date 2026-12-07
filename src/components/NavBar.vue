@@ -12,7 +12,10 @@ const siteIcon = `${import.meta.env.BASE_URL}assets/site-icon.jpg`;
 
 const isHome = computed(() => route.name === "home");
 const isProductPage = computed(
-  () => route.name === "codog" || route.name === "catcut"
+  () =>
+    route.name === "codog" ||
+    route.name === "catcut" ||
+    route.name === "roostime"
 );
 
 function goHomeTop(e) {

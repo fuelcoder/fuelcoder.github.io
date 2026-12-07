@@ -1,5 +1,5 @@
 <script setup>
-import { ref } from "vue";
+import { computed, ref } from "vue";
 import { PRODUCTS } from "../data/products";
 import { useI18n } from "../composables/useI18n";
 import { useReleases } from "../composables/useReleases";
@@ -7,12 +7,13 @@ import { useReveal } from "../composables/useReveal";
 
 const rootRef = ref(null);
 const cliCopied = ref(false);
-const { t } = useI18n();
-const { getVersion, getDownloadUrl, openDownloadSheet } = useReleases();
+const { lang, t } = useI18n();
+const { getVersion, getRecommendedAsset, openDownloadSheet } = useReleases();
 useReveal(rootRef);
 
 const product = PRODUCTS.catcut;
-const otherProduct = PRODUCTS.codog;
+const otherProduct = PRODUCTS.roostime;
+const recommendedAsset = computed(() => getRecommendedAsset("catcut"));
 
 const CLI_EXAMPLES = `catcut -i input.mp4 -m cut-avg -s 2 -u gb
 catcut -i input.mp4 -m cut-max -s 500 -u mb
@@ -79,13 +80,27 @@ async function copyCli() {
 
             <div class="product-actions">
               <a
+                v-if="recommendedAsset"
                 class="btn btn-primary"
-                :href="getDownloadUrl('catcut')"
+                :href="recommendedAsset.url"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                {{ t("actions.downloadGithub") }}
+                {{
+                  t("actions.downloadForPlatform").replace(
+                    "{platform}",
+                    recommendedAsset.label[lang]
+                  )
+                }}
               </a>
+              <button
+                v-else
+                type="button"
+                class="btn btn-primary"
+                @click="openDownloadSheet('catcut')"
+              >
+                {{ t("actions.downloadDirect") }}
+              </button>
               <button
                 type="button"
                 class="btn btn-secondary"
@@ -225,7 +240,7 @@ async function copyCli() {
       </div>
     </section>
 
-    <!-- Switch to codog -->
+    <!-- Switch to roostime -->
     <section class="next-app-section">
       <div class="container">
         <RouterLink class="next-app-card reveal" :to="otherProduct.route">
@@ -233,7 +248,7 @@ async function copyCli() {
             <img
               class="app-icon app-icon-md"
               :src="otherProduct.icon"
-              alt="codog icon"
+              :alt="`${otherProduct.name} icon`"
               width="52"
               height="52"
             />
