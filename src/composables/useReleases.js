@@ -1,6 +1,10 @@
 import { reactive, ref } from "vue";
 import { PRODUCTS } from "../data/products";
-import { buildDirectDownloadUrl, isR2GatewayEnabled } from "../data/download";
+import {
+  buildDirectDownloadUrl,
+  buildManifestUrl,
+  isR2GatewayEnabled,
+} from "../data/download";
 
 const releases = reactive({
   codog: null,
@@ -236,6 +240,39 @@ export async function fetchLatestRelease(productKey) {
   if (!product || fetched[productKey]) return;
   fetched[productKey] = true;
 
+  // 1. Prefer live manifest directly from our Cloudflare Worker + R2 bucket
+  //    (zero GitHub API rate-limit issues, works natively in China & globally).
+  if (isR2GatewayEnabled()) {
+    try {
+      const manifestUrl = buildManifestUrl(productKey);
+      const res = await fetch(manifestUrl);
+      if (res.ok) {
+        const data = await res.json();
+        if (Array.isArray(data.assets) && data.assets.length > 0) {
+          const tag = data.version || product.defaultVersion;
+          releases[productKey] = {
+            tag,
+            htmlUrl: product.releasesUrl,
+            assets: data.assets
+              .map((a) => ({
+                name: a.name,
+                url: a.url || buildDirectDownloadUrl(productKey, a.name, product.releasesUrl),
+                githubUrl: `https://github.com/${product.repo}/releases/download/${encodeURIComponent(tag)}/${encodeURIComponent(a.name)}`,
+                size: a.size,
+                isDirect: true,
+                ...classifyAsset(a.name),
+              }))
+              .sort((a, b) => a.order - b.order),
+          };
+          return;
+        }
+      }
+    } catch (_) {
+      // Fall through to GitHub Releases API
+    }
+  }
+
+  // 2. Fallback to GitHub Releases API when R2 manifest is empty or unavailable
   try {
     const res = await fetch(
       `https://api.github.com/repos/${product.repo}/releases?per_page=5`,

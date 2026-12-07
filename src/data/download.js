@@ -29,3 +29,9 @@ export function buildDirectDownloadUrl(productKey, filename, githubFallbackUrl) 
 export function isR2GatewayEnabled() {
   return Boolean((DOWNLOAD_CONFIG.r2GatewayBaseUrl || "").trim());
 }
+
+export function buildManifestUrl(productKey) {
+  const base = (DOWNLOAD_CONFIG.r2GatewayBaseUrl || "").trim().replace(/\/+$/, "");
+  if (!base || !productKey) return "";
+  return `${base}/api/manifest/${encodeURIComponent(productKey)}`;
+}
